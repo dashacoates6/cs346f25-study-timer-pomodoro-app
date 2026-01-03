@@ -1,0 +1,23 @@
+<%- include('partials/head', { title }) %>
+<body class="page-error">
+  <%- include('partials/header') %>
+
+  <main class="container">
+    <section class="error-page">
+      <p class="error-code"><%= error.status || 500 %></p>
+      <h1><%= message %></h1>
+
+      <% if (error.stack) { %>
+        <details class="error-details">
+          <summary>Stack trace (dev only)</summary>
+          <pre><%= error.stack %></pre>
+        </details>
+      <% } %>
+
+      <a href="/" class="button secondary">Return home</a>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
